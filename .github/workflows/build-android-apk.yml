@@ -54,3 +54,5 @@ jobs:
           name: SWM-Status-APK
           path: ${{ steps.find.outputs.dir }}/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+      - name: Claude Code Action Official
+        uses: anthropics/claude-code-action@v1
