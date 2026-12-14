@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v5
 
@@ -60,3 +62,13 @@ jobs:
           name: SWM-Project-Desk-APK
           path: ${{ steps.find.outputs.dir }}/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+
+      # The latest APK is also kept on the branch "apk" (one commit, replaced each build), so it can be fetched with git
+      - name: Keep the latest APK on the "apk" branch
+        working-directory: ${{ steps.find.outputs.dir }}
+        run: |
+          v=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          mkdir -p /tmp/apkbr && cp app/build/outputs/apk/debug/*.apk "/tmp/apkbr/SWM-Project-Desk-$v.apk"
+          cd /tmp/apkbr && git init -q -b apk && git add . \
+            && git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -q -m "APK $v from ${GITHUB_SHA::7}" \
+            && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" apk
