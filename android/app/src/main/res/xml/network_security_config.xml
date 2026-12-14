@@ -1,3 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The server runs on the admin PC inside the SMC network (plain http on LAN). -->
-<network-security-config><base-config cleartextTrafficPermitted="true" /></network-security-config>
+<!-- Allows plain http on the office LAN, and HTTPS certificates from public CAs
+     or from an SMC internal CA installed on the phone (Settings > Security > Install certificate). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

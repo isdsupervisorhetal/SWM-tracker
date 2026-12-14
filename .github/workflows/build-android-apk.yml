@@ -1,5 +1,5 @@
 # Builds the Android APK on GitHub (no Android Studio needed).
-# Actions tab → "Build Android APK" → Run workflow → download "SWM-Status-APK" from Artifacts.
+# Actions tab → "Build Android APK" → Run workflow → download "SWM-Project-Desk-APK" from Artifacts.
 name: Build Android APK
 on:
   workflow_dispatch:
@@ -16,7 +16,7 @@ jobs:
         run: |
           f=$(find . -name settings.gradle.kts -not -path './.git/*' -exec grep -l 'SWMStatus' {} + | head -1)
           if [ -z "$f" ]; then
-            echo "::error title=Android folder not found::The 'android' folder (with settings.gradle.kts and the app folder) is not in this repository. Upload the complete 'android' folder from SWM-Daily-Work-Status.zip."
+            echo "::error title=Android folder not found::The 'android' folder (with settings.gradle.kts and the app folder) is not in this repository. Upload the complete 'android' folder from SWM-Project-Desk-5.0.0-source.zip."
             echo "Files found in the repository:"; find . -maxdepth 4 -not -path './.git*' | sort | head -80
             exit 1
           fi
@@ -27,6 +27,12 @@ jobs:
           done
           [ -z "$missing" ] || exit 1
           echo "dir=$d" >> "$GITHUB_OUTPUT"
+
+      # Binary files (app icons, notification sound) may be stored as base64 text (name.ext.b64) — turn them back into files
+      - name: Restore binary files
+        working-directory: ${{ steps.find.outputs.dir }}
+        run: |
+          find . -name '*.b64' -print0 | while IFS= read -r -d '' f; do base64 -d "$f" > "${f%.b64}" && rm "$f" && echo "restored ${f%.b64}"; done
 
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: '17' }
@@ -51,8 +57,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: SWM-Status-APK
+          name: SWM-Project-Desk-APK
           path: ${{ steps.find.outputs.dir }}/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
-      - name: Claude Code Action Official
-        uses: anthropics/claude-code-action@v1
