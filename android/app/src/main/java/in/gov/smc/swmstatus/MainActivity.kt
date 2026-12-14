@@ -154,7 +154,7 @@ class MainActivity : AppCompatActivity() {
                     .addRequestHeader("Cookie", CookieManager.getInstance().getCookie(url) ?: "")
                     .addRequestHeader("User-Agent", ua)
                     .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-                    .setDestinationInPublicDir(Environment.DIRECTORY_DOWNLOADS, name)
+                    .setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, name)
                 (getSystemService(DOWNLOAD_SERVICE) as DownloadManager).enqueue(r)
                 Toast.makeText(this, "Downloading $name", Toast.LENGTH_SHORT).show()
             } catch (e: Exception) { Toast.makeText(this, "Download failed: ${e.message}", Toast.LENGTH_LONG).show() }
