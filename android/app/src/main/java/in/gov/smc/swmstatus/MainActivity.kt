@@ -46,7 +46,7 @@ import java.net.URL
 import kotlin.concurrent.thread
 
 /**
- * SWM Project Desk — Android app (5.0; the app shows the web app of the server).
+ * SWM Project Desk — Android app (5.0.10; the app shows the web app of the server).
  * Connects to the SWM server (admin PC or SMC server) and adds native features that browsers
  * only allow on https:// — GPS location, voice typing (Gujarati/English/Hindi, auto-detected by
  * Google), phone notifications — plus camera/any-file upload, downloads and pull-to-refresh.
@@ -284,7 +284,7 @@ class MainActivity : AppCompatActivity() {
     inner class Bridge {
         @JavascriptInterface fun changeServer() = runOnUiThread { askServer(first = false) }
         @JavascriptInterface fun retry() = runOnUiThread { serverUrl()?.let { web.loadUrl(it) } }
-        @JavascriptInterface fun version(): String = "5.0"
+        @JavascriptInterface fun version(): String = "5.0.10"
 
         /** lang: "auto" (Gujarati + English + Hindi, detected by Google), or e.g. "gu-IN", "en-IN" */
         @JavascriptInterface fun startSpeech(lang: String) = runOnUiThread {
