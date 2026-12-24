@@ -9,8 +9,8 @@ android {
         applicationId = "in.gov.smc.swmstatus"
         minSdk = 24
         targetSdk = 35
-        versionCode = 7
-        versionName = "5.0.10"
+        versionCode = 8
+        versionName = "5.1.0"
     }
     buildTypes {
         release { isMinifyEnabled = false }
